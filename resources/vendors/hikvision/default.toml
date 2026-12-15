@@ -1,0 +1,11 @@
+schema_version = 1
+manufacturer = "Hikvision"
+
+[rtsp]
+port = 554
+main_path = "/Streaming/Channels/101"
+sub_path = "/Streaming/Channels/102"
+
+[provisioning]
+method = "model_dependent"
+guide = "docs/vendors/hikvision.md"

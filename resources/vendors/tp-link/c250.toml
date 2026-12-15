@@ -1,0 +1,6 @@
+schema_version = 1
+
+model = "Tapo C250"
+
+[verification]
+status = "unverified"

@@ -1,0 +1,9 @@
+schema_version = 1
+manufacturer = "EZVIZ"
+
+[verification]
+status = "unverified"
+
+[provisioning]
+method = "model_dependent"
+guide = "docs/vendors/ezviz.md"

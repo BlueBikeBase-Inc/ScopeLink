@@ -1,0 +1,35 @@
+
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+
+# Kotlin / Gradle
+.gradle/
+.kotlin/
+build/
+local.properties
+
+# Rust
+target/
+
+# Python
+__pycache__/
+.venv/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.local.toml
+*.local.yaml
+*.local.json
+credentials/
+secrets/
+
+# Runtime
+logs/
+*.log

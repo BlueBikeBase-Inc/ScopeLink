@@ -1,0 +1,15 @@
+schema_version = 1
+
+model = "Tapo C210"
+
+[verification]
+status = "verified"
+firmware = "1.5.5 Build 260915 Rel.61819n"
+date = 2026-12-14
+
+[motion]
+axis_mode = "single_axis"
+pan_priority = true
+
+[motion.compatibility]
+prefer_integer_timeout = true
