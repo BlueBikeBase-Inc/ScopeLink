@@ -86,20 +86,11 @@ class OnvifCameraControl(
                 )
             }
 
-            val responseXml = response.bodyAsText()
-
-            println("HTTP Status: ${response.status}")
-
-            if (response.status.value !in 200..299) {
-                println("SOAP Error Response:")
-                println(responseXml)
-            }
-
             check(response.status.value in 200..299) {
                 "ONVIF HTTP error: ${response.status.value}"
             }
 
-            return parseDeviceInformation(responseXml)
+            return parseDeviceInformation(response.bodyAsText())
         }
     }
 
