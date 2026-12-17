@@ -1,5 +1,11 @@
 package org.b3.scopelink.profile
 
+/**
+ * Resolves hierarchical profile definitions into a single effective profile.
+ *
+ * Resolution is independent of the storage format, retrieval mechanism,
+ * communication protocol, and individual device state.
+ */
 class ProfileResolver {
 
     /**

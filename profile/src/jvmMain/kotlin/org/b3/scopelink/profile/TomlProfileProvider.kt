@@ -3,6 +3,14 @@ package org.b3.scopelink.profile
 import org.tomlj.Toml
 import org.tomlj.TomlTable
 
+/**
+ * Provides profile definitions from bundled TOML resources on the JVM.
+ *
+ * Converts resource-based declarations into platform-independent
+ * profile definitions.
+ *
+ * Returns null when the requested definition does not exist.
+ */
 class TomlProfileProvider : ProfileProvider {
 
     override fun <L : ProfileLevel> get(

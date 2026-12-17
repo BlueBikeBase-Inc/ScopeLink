@@ -1,5 +1,14 @@
 package org.b3.scopelink.profile
 
+/**
+ * Represents a declarative profile definition at a specific hierarchy level.
+ *
+ * A definition may contain partial information inherited or overridden
+ * during hierarchical profile resolution.
+ *
+ * This type describes model-specific knowledge rather than the current
+ * configuration or state of an individual device.
+ */
 data class ProfileDefinition<L : ProfileLevel>(
     val level: L,
     val schemaVersion: Int,
