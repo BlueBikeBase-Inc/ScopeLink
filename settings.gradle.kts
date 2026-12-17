@@ -13,4 +13,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "ScopeLink"
 
-include(":profile")
+include(
+    ":profile",
+    ":device",
+)

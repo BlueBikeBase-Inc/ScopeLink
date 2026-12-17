@@ -5,6 +5,7 @@ model = "Tapo C210"
 [verification]
 status = "verified"
 firmware = "1.5.5 Build 260915 Rel.61819n"
+hardware = "2.0"
 date = 2026-12-14
 
 [motion]

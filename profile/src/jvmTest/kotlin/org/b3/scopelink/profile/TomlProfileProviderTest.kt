@@ -9,7 +9,7 @@ class TomlProfileProviderTest {
     @Test
     fun resolvesBundledC210Profile() {
 
-        val provider = TomlProfileProvider()
+        val provider: ProfileProvider = TomlProfileProvider()
 
         val generic = assertNotNull(
             provider.get(ProfileLevel.Generic)
@@ -37,8 +37,8 @@ class TomlProfileProviderTest {
         assertEquals("Tapo C210", profile.fields.model)
         assertEquals(554, profile.fields.rtsp?.port)
         assertEquals(2020, profile.fields.onvif?.port)
-        assertEquals("/stream1", profile.fields.rtsp?.mainPath)
-        assertEquals("/stream2", profile.fields.rtsp?.subPath)
+        assertEquals("/stream1", profile.fields.rtsp?.main)
+        assertEquals("/stream2", profile.fields.rtsp?.sub)
 
         assertEquals(
             AxisMode.SINGLE_AXIS,

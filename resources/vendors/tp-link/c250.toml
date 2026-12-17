@@ -3,4 +3,12 @@ schema_version = 1
 model = "Tapo C250"
 
 [verification]
-status = "unverified"
+status = "pertially_verified"
+firmware = "1.2.3 Build 260518 Rel.23495n"
+hardware = "1.0"
+date = 2026-12-16
+
+[motion]
+
+[motion.compatibility]
+prefer_integer_timeout = true

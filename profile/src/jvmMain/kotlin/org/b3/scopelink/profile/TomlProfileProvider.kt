@@ -49,8 +49,8 @@ class TomlProfileProvider : ProfileProvider {
                 rtsp = result.getTable("rtsp")?.let {
                     RtspDefinition(
                         port = it.port("port"),
-                        mainPath = it.getString("main_path"),
-                        subPath = it.getString("sub_path"),
+                        main = it.getString("main_path"),
+                        sub = it.getString("sub_path"),
                     )
                 },
 

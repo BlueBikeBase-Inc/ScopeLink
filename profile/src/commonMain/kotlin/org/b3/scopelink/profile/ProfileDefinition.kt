@@ -24,8 +24,8 @@ data class ProfileFields(
 
 data class RtspDefinition(
     val port: Int? = null,
-    val mainPath: String? = null,
-    val subPath: String? = null,
+    val main: String? = null,
+    val sub: String? = null,
 ) {
     init {
         require(port == null || port in 1..65535)

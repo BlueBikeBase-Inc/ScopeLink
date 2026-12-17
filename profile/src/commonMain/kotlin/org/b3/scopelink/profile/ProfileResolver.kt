@@ -33,7 +33,7 @@ class ProfileResolver {
         return Profile(
             level = level,
             fields = fields,
-            sources = definitions.map { it.level },
+            levels = definitions.map { it.level },
             verification = verification,
         )
     }
@@ -57,8 +57,8 @@ private fun RtspDefinition?.merge(
 
     return RtspDefinition(
         port = other.port ?: this?.port,
-        mainPath = other.mainPath ?: this?.mainPath,
-        subPath = other.subPath ?: this?.subPath,
+        main = other.main ?: this?.main,
+        sub = other.sub ?: this?.sub,
     )
 }
 

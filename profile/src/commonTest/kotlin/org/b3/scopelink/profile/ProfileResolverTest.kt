@@ -14,7 +14,7 @@ class ProfileResolverTest {
             level = ProfileLevel.Generic,
             schemaVersion = 1,
             fields = ProfileFields(
-                rtsp = RtspDefinition(port = 554)
+                rtsp = RtspDefinition(port = 554),
             ),
         )
 
@@ -24,13 +24,13 @@ class ProfileResolverTest {
             fields = ProfileFields(
                 manufacturer = "TP-Link",
                 rtsp = RtspDefinition(
-                    mainPath = "/stream1",
-                    subPath = "/stream2",
+                    main = "/stream1",
+                    sub = "/stream2",
                 ),
                 onvif = OnvifDefinition(port = 2020),
             ),
             verification = VerificationRecord(
-                status = "verified"
+                status = "verified",
             ),
         )
 
@@ -40,7 +40,7 @@ class ProfileResolverTest {
             fields = ProfileFields(
                 model = "Tapo C210",
                 rtsp = RtspDefinition(
-                    mainPath = "/custom"
+                    main = "/custom",
                 ),
                 motion = MotionDefinition(
                     axisMode = AxisMode.SINGLE_AXIS,
@@ -48,7 +48,7 @@ class ProfileResolverTest {
             ),
         )
 
-        val profile = ProfileResolver().resolve(
+        (val fields, val levels, val verification) = ProfileResolver().resolve(
             generic,
             vendor,
             model,
@@ -56,28 +56,28 @@ class ProfileResolverTest {
 
         assertEquals(
             "TP-Link",
-            profile.fields.manufacturer,
+            fields.manufacturer,
         )
 
         assertEquals(
             "Tapo C210",
-            profile.fields.model,
+            fields.model,
         )
 
-        assertEquals(554, profile.fields.rtsp?.port)
-        assertEquals("/custom", profile.fields.rtsp?.mainPath)
-        assertEquals("/stream2", profile.fields.rtsp?.subPath)
-        assertEquals(2020, profile.fields.onvif?.port)
+        assertEquals(554, fields.rtsp?.port)
+        assertEquals("/custom", fields.rtsp?.main)
+        assertEquals("/stream2", fields.rtsp?.sub)
+        assertEquals(2020, fields.onvif?.port)
 
         assertEquals(
             AxisMode.SINGLE_AXIS,
-            profile.fields.motion?.axisMode,
+            fields.motion?.axisMode,
         )
 
-        assertEquals(3, profile.sources.size)
+        assertEquals(3, levels.size)
 
         // Verification must not be inherited.
-        assertNull(profile.verification)
+        assertNull(verification)
     }
 
     @Test
@@ -85,13 +85,16 @@ class ProfileResolverTest {
         assertFailsWith<IllegalArgumentException> {
             ProfileResolver().resolve(
                 generic = ProfileDefinition(
-                    ProfileLevel.Generic, 1
+                    ProfileLevel.Generic,
+                    1,
                 ),
                 vendor = ProfileDefinition(
-                    ProfileLevel.Vendor("tp-link"), 1
+                    ProfileLevel.Vendor("tp-link"),
+                    1,
                 ),
                 model = ProfileDefinition(
-                    ProfileLevel.Model("ezviz", "c6"), 1
+                    ProfileLevel.Model("ezviz", "c6"),
+                    1,
                 ),
             )
         }
