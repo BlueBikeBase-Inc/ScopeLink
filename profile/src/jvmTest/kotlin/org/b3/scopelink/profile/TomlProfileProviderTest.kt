@@ -47,4 +47,18 @@ class TomlProfileProviderTest {
 
         println(profile)
     }
+
+    @Test
+    fun resolveByProfileLevel() {
+        val profile = ProfileResolver().resolve(
+            level = ProfileLevel.Model("tp-link", "c250"),
+            provider = TomlProfileProvider(),
+        )
+
+        assertEquals("TP-Link", profile.fields.manufacturer)
+        assertEquals("Tapo C250", profile.fields.model)
+        assertEquals(2020, profile.fields.onvif?.port)
+        assertEquals(554, profile.fields.rtsp?.port)
+        assertEquals("/stream1", profile.fields.rtsp?.main)
+    }
 }
