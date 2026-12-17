@@ -3,6 +3,7 @@ manufacturer = "TP-Link"
 
 [onvif]
 port = 2020
+device_service_path = "/onvif/device_service"
 
 [rtsp]
 port = 554

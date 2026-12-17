@@ -219,8 +219,8 @@ ScopeLink is currently under active development.
 ### Build and Test
 
 ```bash
-./gradlew :profile:jvmTest
-./gradlew :device:jvmTest
+./gradlew :profile:jvmTest --info
+./gradlew :device:jvmTest --info
 ```
 
 ## Documentation — ドキュメント
