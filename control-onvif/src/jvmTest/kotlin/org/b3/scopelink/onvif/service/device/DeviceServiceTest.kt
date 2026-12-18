@@ -5,7 +5,12 @@ import io.ktor.client.engine.cio.CIO
 import junit.framework.TestCase.assertTrue
 import kotlinx.coroutines.runBlocking
 import org.b3.scopelink.device.Credential
+import org.b3.scopelink.device.Device
+import org.b3.scopelink.onvif.endpoint.EndpointResolver
 import org.b3.scopelink.onvif.soap.KtorSoapTransport
+import org.b3.scopelink.profile.ProfileLevel
+import org.b3.scopelink.profile.ProfileResolver
+import org.b3.scopelink.profile.TomlProfileProvider
 import kotlin.test.Test
 
 class DeviceServiceTest {
@@ -65,9 +70,28 @@ class DeviceServiceTest {
     }
 
     private val endpoint: String
-        get() = requireNotNull(
-            System.getenv("ONVIF_ENDPOINT"),
-        )
+        get() {
+            val device = Device(
+                host = requireNotNull(
+                    System.getenv("ONVIF_HOST"),
+                ),
+                profileLevel = ProfileLevel.Model(
+                    vendorId = "tp-link",
+                    modelId = "c210",
+                ),
+            )
+
+            val profile = ProfileResolver().resolve(
+                level = device.profileLevel,
+                provider = TomlProfileProvider(),
+            )
+
+            return EndpointResolver()
+                .resolveDeviceService(
+                    device = device,
+                    profile = profile,
+                )
+        }
 
     private val credential: Credential
         get() = Credential(
