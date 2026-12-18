@@ -136,8 +136,7 @@ private fun OnvifDefinition?.merge(
 
     return OnvifDefinition(
         port = other.port ?: this?.port,
-        deviceServicePath =
-            other.deviceServicePath ?: this?.deviceServicePath,
+        path = other.path ?: this?.path,
     )
 }
 

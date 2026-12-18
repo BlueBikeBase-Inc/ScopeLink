@@ -1,5 +1,7 @@
 package org.b3.scopelink.onvif
 
+import io.ktor.client.HttpClient
+import io.ktor.client.engine.cio.CIO
 import kotlinx.coroutines.runBlocking
 
 import org.b3.scopelink.device.Device
@@ -34,6 +36,7 @@ class OnvifCameraControlTest {
         )
 
         val control = OnvifCameraControl(
+            httpClient = HttpClient(CIO),
             profileProvider = TomlProfileProvider(),
             credentialProvider = { ref ->
                 if (ref == "test-camera") {

@@ -1,5 +1,2 @@
 schema_version = 1
 model = "Tapo C110"
-
-[verification]
-status = "unverified"

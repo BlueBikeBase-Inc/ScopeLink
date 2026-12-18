@@ -65,8 +65,7 @@ class TomlProfileProvider : ProfileProvider {
                 onvif = result.getTable("onvif")?.let {
                     OnvifDefinition(
                         port = it.port("port"),
-                        deviceServicePath =
-                            it.getString("device_service_path"),
+                        path = it.getString("path"),
                     )
                 },
 
@@ -83,10 +82,7 @@ class TomlProfileProvider : ProfileProvider {
                         compatibility =
                             it.getTable("compatibility")?.let { c ->
                                 MotionCompatibility(
-                                    preferIntegerTimeout =
-                                        c.getBoolean(
-                                            "prefer_integer_timeout"
-                                        ),
+                                    preferIntegerTimeout = c.getBoolean("prefer_integer_timeout"),
                                 )
                             },
                     )
@@ -97,8 +93,7 @@ class TomlProfileProvider : ProfileProvider {
                         ProvisioningDefinition(
                             method = it.getString("method"),
                             application = it.getString("application"),
-                            requiresDeviceAccount =
-                                it.getBoolean("requires_device_account"),
+                            requiresDeviceAccount = it.getBoolean("requires_device_account"),
                             guide = it.getString("guide"),
                             guideUrl = it.getString("guide_url"),
                         )

@@ -1,15 +1,13 @@
 package org.b3.scopelink.onvif
 
-import io.ktor.client.request.*
-import io.ktor.client.statement.bodyAsText
-import io.ktor.http.ContentType
-import io.ktor.http.contentType
+import io.ktor.client.*
 import org.b3.scopelink.control.CameraControl
 import org.b3.scopelink.control.DeviceInformation
 import org.b3.scopelink.device.CredentialProvider
 import org.b3.scopelink.device.Device
-import org.b3.scopelink.onvif.http.HttpClientFactory
-import org.b3.scopelink.onvif.security.WsSecurityUsernameToken
+import org.b3.scopelink.onvif.soap.KtorSoapTransport
+import org.b3.scopelink.onvif.soap.SoapRequest
+import org.b3.scopelink.onvif.soap.SoapTransport
 import org.b3.scopelink.profile.ProfileProvider
 import org.b3.scopelink.profile.ProfileResolver
 import org.w3c.dom.Element
@@ -20,6 +18,7 @@ import javax.xml.parsers.DocumentBuilderFactory
  * Implements camera control using the ONVIF protocol.
  */
 class OnvifCameraControl(
+    httpClient: HttpClient,
     private val profileProvider: ProfileProvider,
     private val credentialProvider: CredentialProvider,
     private val profileResolver: ProfileResolver = ProfileResolver(),
@@ -35,7 +34,7 @@ class OnvifCameraControl(
         }
 
         val port = requireNotNull(onvif.port)
-        val path = requireNotNull(onvif.deviceServicePath)
+        val path = requireNotNull(onvif.path)
 
         val endpoint = URI(
             "http",
@@ -47,52 +46,32 @@ class OnvifCameraControl(
             null,
         ).toASCIIString()
 
-        println("ONVIF endpoint: $endpoint")
-
         val credential = device.credentialRef?.let { ref ->
             requireNotNull(credentialProvider.get(ref)) {
                 "Device credential not found."
             }
         }
 
-        val securityHeader = credential
-            ?.let { WsSecurityUsernameToken.create(it) }
-            .orEmpty()
+        val response = transport(
+            request = SoapRequest(
+                endpoint = endpoint,
+                action = "$DEVICE_NS/GetDeviceInformation",
+                credential = credential,
+                body = """
+                    <tds:GetDeviceInformation
+                        xmlns:tds="$DEVICE_NS" />
+                """.trimIndent()
+            ),
+        )
 
-        val client = HttpClientFactory.create(credential)
-
-        client.use { client ->
-            val response = client.post(endpoint) {
-                contentType(
-                    ContentType.parse(
-                        "application/soap+xml; charset=utf-8; " +
-                                "action=\"$DEVICE_NS/GetDeviceInformation\"",
-                    ),
-                )
-
-                setBody(
-                    """
-                        <?xml version="1.0" encoding="utf-8"?>
-                        <s:Envelope
-                            xmlns:s="$SOAP_NS"
-                            xmlns:tds="$DEVICE_NS">
-                            
-                            <s:Header>$securityHeader</s:Header>
-                            <s:Body>
-                                <tds:GetDeviceInformation />
-                            </s:Body>
-                        </s:Envelope>
-                    """.trimIndent(),
-                )
-            }
-
-            check(response.status.value in 200..299) {
-                "ONVIF HTTP error: ${response.status.value}"
-            }
-
-            return parseDeviceInformation(response.bodyAsText())
+        check(response.statusCode in 200..299) {
+            "ONVIF HTTP error: ${response.statusCode}"
         }
+
+        return parseDeviceInformation(response.body)
     }
+
+    private val transport: SoapTransport = KtorSoapTransport(httpClient)
 
     private fun parseDeviceInformation(
         xml: String,
@@ -100,12 +79,13 @@ class OnvifCameraControl(
 
         val factory = DocumentBuilderFactory.newInstance().apply {
             isNamespaceAware = true
+            isExpandEntityReferences = false
+            isXIncludeAware = false
+
             setFeature(
                 "http://apache.org/xml/features/disallow-doctype-decl",
                 true,
             )
-            isExpandEntityReferences = false
-            isXIncludeAware = false
         }
 
         val document = factory

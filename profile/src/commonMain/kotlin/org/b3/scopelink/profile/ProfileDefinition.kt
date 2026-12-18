@@ -43,7 +43,7 @@ data class RtspDefinition(
 
 data class OnvifDefinition(
     val port: Int? = null,
-    val deviceServicePath: String? = null,
+    val path: String? = null,
 ) {
     init {
         require(port == null || port in 1..65535)

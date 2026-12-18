@@ -3,16 +3,8 @@ manufacturer = "TP-Link"
 
 [onvif]
 port = 2020
-device_service_path = "/onvif/device_service"
+path = "/onvif/device_service"
 
 [rtsp]
-port = 554
 main_path = "/stream1"
 sub_path = "/stream2"
-
-[provisioning]
-method = "vendor_app"
-application = "Tapo"
-requires_device_account = true
-guide = "docs/vendors/tp-link.md"
-guide_url = "https://www.tp-link.com/jp/support/faq/2790/"

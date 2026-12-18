@@ -9,16 +9,16 @@ kotlin {
         commonMain.dependencies {
             api(project(":control"))
 
-            implementation(libs.ktor.client.core)
-            implementation(libs.ktor.client.auth)
+            api(libs.ktor.client.core)
         }
 
         commonTest.dependencies {
             implementation(kotlin("test"))
         }
 
-        jvmMain.dependencies {
+        jvmTest.dependencies {
             implementation(libs.ktor.client.cio)
+            implementation(libs.ktor.client.mock)
         }
     }
 }
