@@ -31,3 +31,10 @@ include(
     ":adaptors:foundation",
     ":adaptors:web",
 )
+
+includeBuild("../foundation") {
+    dependencySubstitution {
+        substitute(module("org.b3.foundation:core"))
+            .using(project(":core"))
+    }
+}
