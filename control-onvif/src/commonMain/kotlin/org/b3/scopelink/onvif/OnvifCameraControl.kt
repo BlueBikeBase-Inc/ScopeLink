@@ -5,7 +5,7 @@ import org.b3.scopelink.control.CameraControl
 import org.b3.scopelink.control.DeviceInformation
 import org.b3.scopelink.device.CredentialProvider
 import org.b3.scopelink.device.Device
-import org.b3.scopelink.onvif.soap.SOAP_NAMESPACE
+import org.b3.scopelink.onvif.soap.SOAP_NS
 import org.b3.scopelink.onvif.soap.implements.KtorSoapTransport
 import org.b3.scopelink.onvif.soap.SoapRequest
 import org.b3.scopelink.onvif.soap.SoapTransport
@@ -95,7 +95,7 @@ class OnvifCameraControl(
 
         check(
             document.getElementsByTagNameNS(
-                SOAP_NAMESPACE,
+                SOAP_NS,
                 "Fault",
             ).length == 0,
         ) {

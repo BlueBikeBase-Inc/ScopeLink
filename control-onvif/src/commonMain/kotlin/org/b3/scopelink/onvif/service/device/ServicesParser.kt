@@ -6,7 +6,7 @@ import org.b3.scopelink.onvif.xml.XmlElement
 /**
  *
  */
-internal class ServicesParser : SoapResponseParser<List<ServiceInformation>>() {
+internal object ServicesParser : SoapResponseParser<List<ServiceInformation>>() {
 
     override fun parseBody(body: XmlElement): List<ServiceInformation> {
         val result = requireNotNull(
@@ -53,17 +53,13 @@ internal class ServicesParser : SoapResponseParser<List<ServiceInformation>>() {
                 ?.text
                 ?.trim()
                 ?.toIntOrNull(),
-        ) {
-            "Invalid service version: $name"
-        }
+        ) { "Invalid service version: $name" }
 
         require(number >= 0)
 
         return number
     }
 
-    private companion object {
-        const val DEVICE_NS = "http://www.onvif.org/ver10/device/wsdl"
-        const val SCHEMA_NS = "http://www.onvif.org/ver10/schema"
-    }
+    private const val DEVICE_NS = "http://www.onvif.org/ver10/device/wsdl"
+    private const val SCHEMA_NS = "http://www.onvif.org/ver10/schema"
 }

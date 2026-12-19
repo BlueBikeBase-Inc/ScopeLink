@@ -14,7 +14,7 @@ class SoapFaultParserTest {
         val fault = parse("authentication_fault")
 
         assertEquals(
-            XmlQualifiedName(SOAP_NAMESPACE, "Sender"),
+            XmlQualifiedName(SOAP_NS, "Sender"),
             fault.code,
         )
 
@@ -35,7 +35,7 @@ class SoapFaultParserTest {
         val fault = parse("operation_fault")
 
         assertEquals(
-            XmlQualifiedName(SOAP_NAMESPACE, "Receiver"),
+            XmlQualifiedName(SOAP_NS, "Receiver"),
             fault.code,
         )
 
@@ -58,10 +58,10 @@ class SoapFaultParserTest {
 
         val envelope = parseXml(xml)
         val body = assertNotNull(
-            envelope.child(SOAP_NAMESPACE, "Body"),
+            envelope.child(SOAP_NS, "Body"),
         )
         val fault = assertNotNull(
-            body.child(SOAP_NAMESPACE, "Fault"),
+            body.child(SOAP_NS, "Fault"),
         )
 
         return SoapFaultParser.parse(fault)

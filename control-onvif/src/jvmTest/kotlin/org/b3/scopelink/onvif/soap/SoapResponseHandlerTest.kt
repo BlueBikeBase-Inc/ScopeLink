@@ -17,7 +17,7 @@ class SoapResponseHandlerTest {
             response(200, "success"),
         )
 
-        assertEquals(SOAP_NAMESPACE, body.namespace)
+        assertEquals(SOAP_NS, body.namespace)
         assertEquals("Body", body.name)
     }
 

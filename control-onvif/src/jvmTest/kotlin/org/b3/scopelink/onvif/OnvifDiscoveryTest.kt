@@ -9,7 +9,7 @@ import io.ktor.http.*
 import kotlinx.coroutines.runBlocking
 import org.b3.scopelink.device.Credential
 import org.b3.scopelink.onvif.security.WsSecurityUsernameToken
-import org.b3.scopelink.onvif.soap.SOAP_NAMESPACE
+import org.b3.scopelink.onvif.soap.SOAP_NS
 import org.junit.Assume.assumeTrue
 import kotlin.test.Test
 
@@ -63,7 +63,7 @@ class OnvifDiscoveryTest {
                 setBody(
                     """
                     <s:Envelope
-                        xmlns:s="$SOAP_NAMESPACE"
+                        xmlns:s="$SOAP_NS"
                         xmlns:tds="$DEVICE_NS">
 
                         <s:Header>

@@ -4,7 +4,7 @@ import org.b3.scopelink.control.DeviceInformation
 import org.b3.scopelink.onvif.soap.SoapResponseParser
 import org.b3.scopelink.onvif.xml.XmlElement
 
-internal class DeviceInformationParser : SoapResponseParser<DeviceInformation>() {
+internal object DeviceInformationParser : SoapResponseParser<DeviceInformation>() {
     override fun parseBody(body: XmlElement): DeviceInformation {
         val result = requireNotNull(
             body.child(NAMESPACE, "GetDeviceInformationResponse")
@@ -24,7 +24,5 @@ internal class DeviceInformationParser : SoapResponseParser<DeviceInformation>()
         )
     }
 
-    private companion object {
-        const val NAMESPACE = "http://www.onvif.org/ver10/device/wsdl"
-    }
+    private const val NAMESPACE = "http://www.onvif.org/ver10/device/wsdl"
 }

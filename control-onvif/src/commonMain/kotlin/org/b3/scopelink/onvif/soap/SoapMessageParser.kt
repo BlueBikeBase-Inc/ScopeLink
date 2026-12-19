@@ -12,13 +12,13 @@ import org.b3.scopelink.onvif.xml.parseXml
 internal object SoapMessageParser {
     fun parse(xml: String): SoapMessage {
         val envelope = parseXml(xml)
-            .takeUnless { it.namespace != SOAP_NAMESPACE || it.name != "Envelope" }
+            .takeUnless { it.namespace != SOAP_NS || it.name != "Envelope" }
             ?: throw SoapMessageException("Invalid SOAP envelope.")
 
-        val body = envelope.child(SOAP_NAMESPACE, "Body")
+        val body = envelope.child(SOAP_NS, "Body")
             ?: throw SoapMessageException("Missing SOAP body.")
 
-        return body.child(SOAP_NAMESPACE, "Fault")
+        return body.child(SOAP_NS, "Fault")
             ?.let { SoapMessage.Fault(fault = SoapFaultParser.parse(it)) }
             ?: SoapMessage.Payload(body = body)
     }

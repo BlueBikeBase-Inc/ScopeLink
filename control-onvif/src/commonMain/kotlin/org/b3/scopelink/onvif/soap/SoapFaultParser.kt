@@ -23,7 +23,7 @@ internal object SoapFaultParser {
     }
 
     private fun parseSubCodes(code: XmlElement): List<XmlQualifiedName> = buildList {
-        var subCode = code.child(SOAP_NAMESPACE, "Subcode")
+        var subCode = code.child(SOAP_NS, "Subcode")
 
         while (subCode != null) {
             add(
@@ -32,10 +32,10 @@ internal object SoapFaultParser {
                 ),
             )
 
-            subCode = subCode.child(SOAP_NAMESPACE, "Subcode")
+            subCode = subCode.child(SOAP_NS, "Subcode")
         }
     }
 
-    private fun XmlElement.requiredChild(name: String): XmlElement = child(SOAP_NAMESPACE, name)
+    private fun XmlElement.requiredChild(name: String): XmlElement = child(SOAP_NS, name)
         ?: throw SoapMessageException("Missing SOAP element: $name")
 }

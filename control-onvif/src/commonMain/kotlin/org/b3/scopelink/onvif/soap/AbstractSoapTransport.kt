@@ -9,7 +9,7 @@ internal abstract class AbstractSoapTransport : SoapTransport {
             .orEmpty()
 
         val envelope = """
-            <s:Envelope xmlns:s="$SOAP_NAMESPACE">
+            <s:Envelope xmlns:s="$SOAP_NS">
                 <s:Header>$securityHeader</s:Header>
                 <s:Body>${request.body}</s:Body>
             </s:Envelope>

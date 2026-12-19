@@ -60,7 +60,7 @@ class SoapMessageParserTest {
         assertFailsWith<SoapMessageException> {
             SoapMessageParser.parse(
                 """
-                <s:Envelope xmlns:s="$SOAP_NAMESPACE" />
+                <s:Envelope xmlns:s="$SOAP_NS" />
                 """.trimIndent(),
             )
         }
