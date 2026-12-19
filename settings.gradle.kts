@@ -7,6 +7,7 @@ pluginManagement {
 
 dependencyResolutionManagement {
     repositories {
+        google()
         mavenCentral()
     }
 }
@@ -30,11 +31,16 @@ include(
 
     ":adaptors:foundation",
     ":adaptors:web",
+
+    ":examples:desktop",
 )
 
 includeBuild("../foundation") {
     dependencySubstitution {
         substitute(module("org.b3.foundation:core"))
             .using(project(":core"))
+
+        substitute(module("org.b3.foundation:ui"))
+            .using(project(":ui"))
     }
 }
