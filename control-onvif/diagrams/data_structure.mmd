@@ -1,0 +1,40 @@
+classDiagram
+    class SoapResponse {
+        httpStatus: HttpStatus
+        body: String
+    }
+
+    class SoapMessage {
+<<sealed interface>>
+}
+
+class Payload {
+body: XmlElement
+}
+
+class Fault {
+fault: SoapFault
+}
+
+class SoapFault {
+code: SoapFaultCode
+subCodes: List
+reason: String
+}
+
+class SoapFaultCode {
+<<enumeration>>
+SENDER
+RECEIVER
+VERSION_MISMATCH
+MUST_UNDERSTAND
+DATA_ENCODING_UNKNOWN
+}
+
+SoapMessage <|.. Payload
+SoapMessage <|.. Fault
+Fault *-- SoapFault
+SoapFault --> SoapFaultCode
+SoapFault --> XmlQualifiedName
+Payload --> XmlElement
+SoapResponse --> HttpStatus

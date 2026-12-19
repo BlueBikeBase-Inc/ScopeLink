@@ -1,0 +1,41 @@
+classDiagram
+    class SoapTransport {
+        <<interface>>
+        +invoke(request) SoapResponse
+    }
+
+    class AbstractSoapTransport {
+        <<abstract>>
+        +invoke(request) SoapResponse
+        #exchange()
+    }
+
+    class AbstractIoSoapTransport {
+        <<abstract>>
+        #exchange()
+        #execute()
+    }
+
+    class KtorSoapTransport {
+        #execute()
+    }
+
+    class SoapRequest {
+        endpoint
+        action
+        credential
+        body
+    }
+
+    class SoapResponse {
+        httpStatus
+        body
+    }
+
+    SoapTransport <|.. AbstractSoapTransport
+    AbstractSoapTransport <|-- AbstractIoSoapTransport
+    AbstractIoSoapTransport <|-- KtorSoapTransport
+    SoapTransport ..> SoapRequest : input
+    SoapTransport ..> SoapResponse : output
+    AbstractIoSoapTransport ..> SoapTransportException : throws
+    KtorSoapTransport --> HttpClient

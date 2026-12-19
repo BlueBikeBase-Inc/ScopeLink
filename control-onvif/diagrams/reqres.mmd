@@ -1,0 +1,9 @@
+flowchart TD
+    A[SoapTransport] --> B{HTTP応答を取得できたか}
+    B -->|No| C[SoapTransportException]:::danger
+    B -->|Yes| D[SoapResponse]
+    D --> E[SoapMessageParser]
+    E --> F[SoapMessage.Payload]:::success
+    E --> G[SoapMessage.Fault]:::warning
+    F --> H[操作固有のResponseParser]
+    G --> I[SoapFaultException]:::danger

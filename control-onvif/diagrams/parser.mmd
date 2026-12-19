@@ -1,0 +1,29 @@
+classDiagram
+    class SoapResponseParser~T~ {
+        <<abstract>>
+        +parse(response) T
+        #parseBody(body) T
+    }
+
+    class SoapMessageParser {
+        +parse(xml) SoapMessage
+    }
+
+    class SoapFaultParser {
+        +parse(fault) SoapFault
+    }
+
+    class SoapFaultCodeParser {
+        +parseCode(element)
+        +parseSubCodes(element)
+    }
+
+    SoapResponseParser --> SoapMessageParser
+    SoapMessageParser --> SoapFaultParser
+    SoapFaultParser --> SoapFaultCodeParser
+    SoapFaultCodeParser --> XmlQualifiedNameParser
+    SoapMessageParser ..> XmlParser
+
+    SoapResponseParser <|-- DeviceInformationParser
+    SoapResponseParser <|-- ServicesParser
+    SoapResponseParser <|-- StopParser

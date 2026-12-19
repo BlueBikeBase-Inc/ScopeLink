@@ -1,0 +1,29 @@
+sequenceDiagram
+    participant S as DeviceService
+    participant T as SoapTransport
+    participant R as SoapResponseParser
+    participant M as SoapMessageParser
+    participant X as XmlParser
+    participant F as SoapFaultParser
+
+    S->>T: SoapRequest
+    T-->>S: SoapResponse
+    S->>R: parse(response)
+    R->>M: parse(xml)
+    M->>X: parseXml(xml)
+    X-->>M: XmlElement
+
+    alt Payload
+        M-->>R: Payload
+        R->>R: HTTP成功確認
+        R->>R: parseBody()
+        R-->>S: T
+    else Fault
+        M->>F: parse(fault)
+        F-->>M: SoapFault
+        M-->>R: Fault
+        R-->>S: SoapFaultException
+    else 不正なメッセージ
+        M-->>R: SoapMessageException
+        R-->>S: HTTPまたはProtocol Exception
+    end

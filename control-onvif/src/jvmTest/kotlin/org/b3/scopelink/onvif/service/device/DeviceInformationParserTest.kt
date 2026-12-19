@@ -1,5 +1,10 @@
 package org.b3.scopelink.onvif.service.device
 
+import org.b3.scopelink.onvif.http.HttpStatus
+import org.b3.scopelink.onvif.soap.SOAP_NAMESPACE
+import org.b3.scopelink.onvif.soap.SoapResponse
+import org.b3.scopelink.onvif.soap.error.SoapFaultException
+import org.b3.scopelink.onvif.soap.error.SoapProtocolException
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -23,7 +28,7 @@ class DeviceInformationParserTest {
             """.trimIndent(),
         )
 
-        val result = parser.parse(xml)
+        val result = parser.parse(SoapResponse(HttpStatus(200), xml))
 
         assertEquals("tp-link", result.manufacturer)
         assertEquals("Tapo C210", result.model)
@@ -45,7 +50,7 @@ class DeviceInformationParserTest {
             """.trimIndent(),
         )
 
-        val result = parser.parse(xml)
+        val result = parser.parse(SoapResponse(HttpStatus(200), xml))
 
         assertEquals("tp-link", result.manufacturer)
         assertEquals("Tapo C250", result.model)
@@ -66,7 +71,7 @@ class DeviceInformationParserTest {
             """.trimIndent(),
         )
 
-        val result = parser.parse(xml)
+        val result = parser.parse(SoapResponse(HttpStatus(200), xml))
 
         assertNull(result.manufacturer)
         assertNull(result.model)
@@ -81,7 +86,7 @@ class DeviceInformationParserTest {
         )
 
         assertFailsWith<IllegalArgumentException> {
-            parser.parse(xml)
+            parser.parse(SoapResponse(HttpStatus(200), xml))
         }
     }
 
@@ -102,8 +107,8 @@ class DeviceInformationParserTest {
             """.trimIndent(),
         )
 
-        assertFailsWith<IllegalStateException> {
-            parser.parse(xml)
+        assertFailsWith<SoapFaultException> {
+            parser.parse(SoapResponse(HttpStatus(200), xml))
         }
     }
 
@@ -113,15 +118,15 @@ class DeviceInformationParserTest {
             <InvalidEnvelope />
         """.trimIndent()
 
-        assertFailsWith<IllegalArgumentException> {
-            parser.parse(xml)
+        assertFailsWith<SoapProtocolException> {
+            parser.parse(SoapResponse(HttpStatus(200), xml))
         }
     }
 
     private fun envelope(body: String): String =
         """
         <s:Envelope
-            xmlns:s="$SOAP_NS"
+            xmlns:s="$SOAP_NAMESPACE"
             xmlns:tds="$DEVICE_NS">
             <s:Body>
                 $body
@@ -130,10 +135,7 @@ class DeviceInformationParserTest {
         """.trimIndent()
 
     private companion object {
-        const val SOAP_NS =
-            "http://www.w3.org/2003/05/soap-envelope"
 
-        const val DEVICE_NS =
-            "http://www.onvif.org/ver10/device/wsdl"
+        const val DEVICE_NS = "http://www.onvif.org/ver10/device/wsdl"
     }
 }

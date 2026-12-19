@@ -5,14 +5,19 @@ internal interface XmlElement {
     val name: String
     val text: String
 
+    fun lookupNamespace(prefix: String?): String?
+
     fun child(
         namespace: String,
         name: String,
     ): XmlElement? = children(namespace, name)
         .firstOrNull()
 
+    fun children(): List<XmlElement>
+
     fun children(
         namespace: String,
         name: String,
-    ): List<XmlElement>
+    ): List<XmlElement> = children()
+        .filter { it.namespace == namespace && it.name == name }
 }

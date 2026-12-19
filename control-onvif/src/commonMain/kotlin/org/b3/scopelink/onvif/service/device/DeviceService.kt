@@ -17,7 +17,7 @@ internal class DeviceService(
             action = "$NAMESPACE/GetDeviceInformation",
             credential = credential,
             body = """
-                <tds:GetDeviceInformation xmlns:tds="$NAMESPACE /">
+                <tds:GetDeviceInformation xmlns:tds="$NAMESPACE" />
             """.trimIndent(),
         ),
     )
@@ -35,7 +35,7 @@ internal class DeviceService(
                 <tds:GetServices xmlns:tds="$NAMESPACE">
                     <tds:IncludeCapability>$includeCapability</tds:IncludeCapability>
                 </tds:GetServices>
-            """.trimIndent()
+            """.trimIndent(),
         ),
     )
 

@@ -1,13 +1,13 @@
 package org.b3.scopelink.onvif.service.device
 
-import io.ktor.client.HttpClient
-import io.ktor.client.engine.cio.CIO
+import io.ktor.client.*
+import io.ktor.client.engine.cio.*
 import junit.framework.TestCase.assertTrue
 import kotlinx.coroutines.runBlocking
 import org.b3.scopelink.device.Credential
 import org.b3.scopelink.device.Device
 import org.b3.scopelink.onvif.endpoint.EndpointResolver
-import org.b3.scopelink.onvif.soap.KtorSoapTransport
+import org.b3.scopelink.onvif.soap.implements.KtorSoapTransport
 import org.b3.scopelink.profile.ProfileLevel
 import org.b3.scopelink.profile.ProfileResolver
 import org.b3.scopelink.profile.TomlProfileProvider
@@ -30,9 +30,9 @@ class DeviceServiceTest {
                 credential = credential,
             )
 
-            println("HTTP Status: ${response.statusCode}")
+            println("HTTP Status: ${response.httpStatus.code}")
 
-            assertTrue(response.statusCode in 200..299)
+            assertTrue(response.httpStatus.isSuccess)
 
             assertTrue(
                 response.body.contains(
@@ -59,9 +59,9 @@ class DeviceServiceTest {
                 includeCapability = false,
             )
 
-            println("HTTP Status: ${response.statusCode}")
+            println("HTTP Status: ${response.httpStatus.code}")
 
-            assertTrue(response.statusCode in 200..299)
+            assertTrue(response.httpStatus.isSuccess)
 
             assertTrue(
                 response.body.contains("GetServicesResponse"),

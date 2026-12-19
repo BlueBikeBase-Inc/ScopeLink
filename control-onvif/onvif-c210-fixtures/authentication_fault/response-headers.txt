@@ -1,0 +1,4 @@
+HTTP/1.1 400 Bad Request
+Connection: close
+Content-Type: application/soap+xml; charset=utf-8
+Content-Length: 1970

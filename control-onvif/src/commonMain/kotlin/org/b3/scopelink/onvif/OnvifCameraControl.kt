@@ -5,7 +5,8 @@ import org.b3.scopelink.control.CameraControl
 import org.b3.scopelink.control.DeviceInformation
 import org.b3.scopelink.device.CredentialProvider
 import org.b3.scopelink.device.Device
-import org.b3.scopelink.onvif.soap.KtorSoapTransport
+import org.b3.scopelink.onvif.soap.SOAP_NAMESPACE
+import org.b3.scopelink.onvif.soap.implements.KtorSoapTransport
 import org.b3.scopelink.onvif.soap.SoapRequest
 import org.b3.scopelink.onvif.soap.SoapTransport
 import org.b3.scopelink.profile.ProfileProvider
@@ -64,8 +65,8 @@ class OnvifCameraControl(
             ),
         )
 
-        check(response.statusCode in 200..299) {
-            "ONVIF HTTP error: ${response.statusCode}"
+        check(response.httpStatus.isSuccess) {
+            "ONVIF HTTP error: ${response.httpStatus.code}"
         }
 
         return parseDeviceInformation(response.body)
@@ -94,7 +95,7 @@ class OnvifCameraControl(
 
         check(
             document.getElementsByTagNameNS(
-                SOAP_NS,
+                SOAP_NAMESPACE,
                 "Fault",
             ).length == 0,
         ) {
@@ -125,7 +126,6 @@ class OnvifCameraControl(
     }
 
     private companion object {
-        const val SOAP_NS = "http://www.w3.org/2003/05/soap-envelope"
         const val DEVICE_NS = "http://www.onvif.org/ver10/device/wsdl"
     }
 }

@@ -1,12 +1,13 @@
 package org.b3.scopelink.onvif.xml
 
 import org.xml.sax.InputSource
+import org.xml.sax.SAXException
 import java.io.StringReader
 import javax.xml.XMLConstants
 import javax.xml.parsers.DocumentBuilderFactory
 
 internal actual fun parseXml(xml: String): XmlElement {
-    val document = DocumentBuilderFactory.newInstance()
+    val docBuilder = DocumentBuilderFactory.newInstance()
         .apply {
             isNamespaceAware = true
             isExpandEntityReferences = false
@@ -33,7 +34,15 @@ internal actual fun parseXml(xml: String): XmlElement {
             )
         }
         .newDocumentBuilder()
-        .parse(InputSource(StringReader(xml)))
+
+    val document = try {
+        docBuilder.parse(InputSource(StringReader(xml)))
+    } catch (cause: SAXException) {
+        throw XmlParseException(
+            message = "Invalid XML document.",
+            cause = cause,
+        )
+    }
 
     return JvmXmlElement(document.documentElement)
 }

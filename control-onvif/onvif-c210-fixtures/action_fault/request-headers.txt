@@ -1,0 +1,5 @@
+POST /onvif/device_service HTTP/1.1
+Host: 192.168.11.6:2020
+Content-Type: application/soap+xml; charset=utf-8; action="http://www.onvif.org/ver10/device/wsdl/ScopeLinkUnknownOperation"
+Content-Length: 1062
+Accept-Encoding: identity

@@ -1,5 +1,8 @@
 package org.b3.scopelink.onvif.service.device
 
+import org.b3.scopelink.onvif.http.HttpStatus
+import org.b3.scopelink.onvif.soap.SOAP_NAMESPACE
+import org.b3.scopelink.onvif.soap.SoapResponse
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -11,7 +14,7 @@ class ServicesParserTest {
     fun testParseServices() {
         val xml = """
             <s:Envelope
-                xmlns:s="http://www.w3.org/2003/05/soap-envelope"
+                xmlns:s="$SOAP_NAMESPACE"
                 xmlns:tds="http://www.onvif.org/ver10/device/wsdl"
                 xmlns:tt="http://www.onvif.org/ver10/schema">
 
@@ -42,7 +45,7 @@ class ServicesParserTest {
             </s:Envelope>
         """.trimIndent()
 
-        val services = parser.parse(xml)
+        val services = parser.parse(SoapResponse(HttpStatus(200), xml))
 
         assertEquals(2, services.size)
 
