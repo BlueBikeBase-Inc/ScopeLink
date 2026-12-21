@@ -5,9 +5,16 @@ import org.b3.scopelink.onvif.soap.SoapRequest
 import org.b3.scopelink.onvif.soap.SoapResponse
 import org.b3.scopelink.onvif.soap.SoapTransport
 
+/**
+ * Provides operations defined by the ONVIF Device Service.
+ */
 internal class DeviceService(
     private val transport: SoapTransport,
 ) {
+
+    /**
+     * Retrieves identification information from the target device.
+     */
     suspend fun getDeviceInformation(
         endpoint: String,
         credential: Credential?,
@@ -22,6 +29,12 @@ internal class DeviceService(
         ),
     )
 
+    /**
+     * Retrieves the services supported by the target device,
+     * including their endpoints and protocol versions.
+     *
+     * @param includeCapability Whether to include service capabilities.
+     */
     suspend fun getServices(
         endpoint: String,
         credential: Credential?,

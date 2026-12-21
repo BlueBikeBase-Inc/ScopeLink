@@ -12,6 +12,9 @@ internal class JvmXmlElement(
     override fun lookupNamespace(prefix: String?): String? =
         element.lookupNamespaceURI(prefix)
 
+    override fun attribute(name: String, namespace: String?): String? =
+        element.getAttributeNodeNS(namespace, name)?.value
+
     override fun child(namespace: String, name: String): XmlElement? =
         (0 until element.childNodes.length)
             .asSequence()

@@ -5,7 +5,7 @@ import org.b3.scopelink.onvif.soap.SoapResponseParser
 import org.b3.scopelink.onvif.xml.XmlElement
 
 internal object DeviceInformationParser : SoapResponseParser<DeviceInformation>() {
-    override fun parseBody(body: XmlElement): DeviceInformation {
+    override fun parse(body: XmlElement): DeviceInformation {
         val result = requireNotNull(
             body.child(NAMESPACE, "GetDeviceInformationResponse")
         ) { "Invalid device information response." }

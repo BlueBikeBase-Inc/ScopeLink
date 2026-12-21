@@ -8,7 +8,7 @@ import org.b3.scopelink.onvif.xml.XmlElement
  */
 internal object ServicesParser : SoapResponseParser<List<ServiceInformation>>() {
 
-    override fun parseBody(body: XmlElement): List<ServiceInformation> {
+    override fun parse(body: XmlElement): List<ServiceInformation> {
         val result = requireNotNull(
             body.child(DEVICE_NS, "GetServicesResponse"),
         ) { "Invalid ONVIF services response." }

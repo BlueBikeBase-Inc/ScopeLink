@@ -7,6 +7,11 @@ internal interface XmlElement {
 
     fun lookupNamespace(prefix: String?): String?
 
+    fun attribute(
+        name: String,
+        namespace: String? = null,
+    ): String?
+
     fun child(
         namespace: String,
         name: String,
