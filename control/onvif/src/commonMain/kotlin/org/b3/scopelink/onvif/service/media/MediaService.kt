@@ -21,15 +21,15 @@ internal class MediaService(
     ): SoapResponse = transport(
         request = SoapRequest(
             endpoint = endpoint,
-            action = "$NAMESPACE/GetProfiles",
+            action = "$MEDIA_NS/GetProfiles",
             credential = credential,
             body = """
-                <trt:GetProfiles xmlns:trt="$NAMESPACE" />
+                <trt:GetProfiles xmlns:trt="$MEDIA_NS" />
             """.trimIndent(),
         ),
     )
 
     private companion object {
-        const val NAMESPACE = "http://www.onvif.org/ver10/media/wsdl"
+        const val MEDIA_NS = "http://www.onvif.org/ver10/media/wsdl"
     }
 }

@@ -21,10 +21,10 @@ internal class DeviceService(
     ): SoapResponse = transport(
         request = SoapRequest(
             endpoint = endpoint,
-            action = "$NAMESPACE/GetDeviceInformation",
+            action = "$DEVICE_NS/GetDeviceInformation",
             credential = credential,
             body = """
-                <tds:GetDeviceInformation xmlns:tds="$NAMESPACE" />
+                <tds:GetDeviceInformation xmlns:tds="$DEVICE_NS" />
             """.trimIndent(),
         ),
     )
@@ -42,10 +42,10 @@ internal class DeviceService(
     ): SoapResponse = transport(
         request = SoapRequest(
             endpoint = endpoint,
-            action = "$NAMESPACE/GetServices",
+            action = "$DEVICE_NS/GetServices",
             credential = credential,
             body = """
-                <tds:GetServices xmlns:tds="$NAMESPACE">
+                <tds:GetServices xmlns:tds="$DEVICE_NS">
                     <tds:IncludeCapability>$includeCapability</tds:IncludeCapability>
                 </tds:GetServices>
             """.trimIndent(),
@@ -53,6 +53,6 @@ internal class DeviceService(
     )
 
     private companion object {
-        const val NAMESPACE = "http://www.onvif.org/ver10/device/wsdl"
+        const val DEVICE_NS = "http://www.onvif.org/ver10/device/wsdl"
     }
 }

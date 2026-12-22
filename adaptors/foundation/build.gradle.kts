@@ -9,8 +9,8 @@ kotlin {
         commonMain.dependencies {
             api("org.b3.foundation:core:0.1.0-SNAPSHOT")
 
-            api(project(":control"))
-            implementation(project(":control-onvif"))
+            api(project(":control:core"))
+            implementation(project(":control:onvif"))
 
             api(libs.ktor.client.core)
         }

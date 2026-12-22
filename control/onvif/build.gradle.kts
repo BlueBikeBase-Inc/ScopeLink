@@ -7,7 +7,7 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            api(project(":control"))
+            api(project(":control:core"))
 
             api(libs.ktor.client.core)
         }

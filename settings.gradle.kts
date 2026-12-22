@@ -18,12 +18,12 @@ include(
     ":profile",
     ":device",
 
-    ":control",
-    ":control-onvif",
+    ":control:core",
+    ":control:onvif",
 
-    ":media",
-    ":media-mediamtx",
-    ":media-rtsp",
+    ":media:core",
+    ":media:mediamtx",
+    ":media:rtsp",
 
     ":core",
     ":api",
