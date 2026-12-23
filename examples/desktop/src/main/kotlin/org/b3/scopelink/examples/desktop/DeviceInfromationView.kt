@@ -14,13 +14,21 @@ import org.b3.scopelink.device.Device
 
 class DeviceInformationView(
     private val control: CameraControl,
-    private val device: Device,
+    private val devices: List<Device>,
 ) : View {
 
     @Composable
     override fun onRender() {
 
         val scope = rememberCoroutineScope()
+
+        var device by remember {
+            mutableStateOf(devices.first())
+        }
+
+        var expanded by remember {
+            mutableStateOf(false)
+        }
 
         var information by remember {
             mutableStateOf<DeviceInformation?>(null)
@@ -44,22 +52,60 @@ class DeviceInformationView(
                     style = MaterialTheme.typography.headlineMedium,
                 )
 
-                Text("Host: ${device.host}")
+                Box {
+                    OutlinedButton(
+                        enabled = !loading,
+                        onClick = {
+                            expanded = true
+                        },
+                    ) {
+                        Text("Host: ${device.host} ▼")
+                    }
+
+                    DropdownMenu(
+                        expanded = expanded,
+                        onDismissRequest = {
+                            expanded = false
+                        },
+                    ) {
+                        devices.forEach { target ->
+                            DropdownMenuItem(
+                                text = {
+                                    Text(
+                                        "${target.credentialRef} — ${target.host}",
+                                    )
+                                },
+                                onClick = {
+                                    device = target
+                                    information = null
+                                    error = null
+                                    expanded = false
+                                },
+                            )
+                        }
+                    }
+                }
 
                 Button(
                     enabled = !loading,
                     onClick = {
+                        val target = device
+
                         loading = true
                         information = null
                         error = null
 
                         scope.launch {
                             try {
-                                information = control.getInformation(device)
+                                information =
+                                    control.getInformation(target)
+
                             } catch (e: CancellationException) {
                                 throw e
+
                             } catch (e: Exception) {
                                 error = e::class.simpleName
+
                             } finally {
                                 loading = false
                             }

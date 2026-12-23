@@ -3,6 +3,7 @@ kotlin = "2.5.0"
 tomlj = "1.1.1"
 ktor = "3.6.2"
 compose = "1.12.0"
+ui = "0.1.0-SNAPSHOT"
 
 [libraries]
 tomlj = { module = "org.tomlj:tomlj", version.ref = "tomlj" }
@@ -11,6 +12,8 @@ ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
 ktor-client-cio = { module = "io.ktor:ktor-client-cio", version.ref = "ktor" }
 ktor-client-auth = { module = "io.ktor:ktor-client-auth", version.ref = "ktor" }
 ktor-client-mock = { module = "io.ktor:ktor-client-mock", version.ref = "ktor" }
+
+b3-foundation-ui = { module = "org.b3.foundation:ui", version.ref = "ui" }
 
 [plugins]
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }

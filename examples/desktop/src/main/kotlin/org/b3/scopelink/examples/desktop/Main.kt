@@ -16,18 +16,28 @@ import org.b3.scopelink.profile.TomlProfileProvider
 
 fun main(args: Array<String>) {
 
-    val device = Device(
-        host = requireNotNull(System.getenv("ONVIF_HOST")),
-        profileLevel = ProfileLevel.Model(
-            vendorId = "tp-link",
-            modelId = System.getenv("ONVIF_MODEL") ?: "c210",
+    val devices = listOf(
+        Device(
+            host = "192.168.11.6",
+            profileLevel = ProfileLevel.Model(
+                vendorId = "tp-link",
+                modelId = "c210",
+            ),
+            credentialRef = "c210",
         ),
-        credentialRef = "camera",
+        Device(
+            host = "192.168.11.106",
+            profileLevel = ProfileLevel.Model(
+                vendorId = "tp-link",
+                modelId = "c250",
+            ),
+            credentialRef = "c250",
+        ),
     )
 
-    val credential = Credential(
-        username = requireNotNull(System.getenv("ONVIF_USERNAME")),
-        password = requireNotNull(System.getenv("ONVIF_PASSWORD")),
+    val credentials = mapOf(
+        "c210" to loadCredential("C210"),
+        "c250" to loadCredential("C250"),
     )
 
     val client = HttpClient(CIO) {
@@ -44,8 +54,9 @@ fun main(args: Array<String>) {
         UiApplication.install(ScopeLink) {
             httpClient = client
             profileProvider = TomlProfileProvider()
+
             credentialProvider = CredentialProvider { ref ->
-                credential.takeIf { ref == "camera" }
+                credentials[ref]
             }
         }
 
@@ -53,13 +64,28 @@ fun main(args: Array<String>) {
             view {
                 DeviceInformationView(
                     control = UiApplication.get(ScopeLink.key),
-                    device = device,
+                    devices = devices,
                 )
             }
         }
 
         ApplicationMain.main(args)
+
     } finally {
         client.close()
     }
 }
+
+private fun loadCredential(prefix: String): Credential =
+    Credential(
+        username = requireNotNull(
+            System.getenv("${prefix}_USERNAME"),
+        ) {
+            "${prefix}_USERNAME is not configured."
+        },
+        password = requireNotNull(
+            System.getenv("${prefix}_PASSWORD"),
+        ) {
+            "${prefix}_PASSWORD is not configured."
+        },
+    )

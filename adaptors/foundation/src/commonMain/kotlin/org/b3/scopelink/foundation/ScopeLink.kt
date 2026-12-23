@@ -12,8 +12,7 @@ import org.b3.scopelink.onvif.OnvifCameraControl
 object ScopeLink : Feature<Application, ScopeLinkConfiguration, CameraControl> {
     override val key = FeatureKey<CameraControl>("ScopeLink")
 
-    override fun configuration(): ScopeLinkConfiguration =
-        ScopeLinkConfiguration()
+    override fun configuration(): ScopeLinkConfiguration = ScopeLinkConfiguration()
 
     override fun adapt(application: Application, configuration: ScopeLinkConfiguration) {
         configuration.validate()

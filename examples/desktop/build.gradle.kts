@@ -7,7 +7,7 @@ plugins {
 dependencies {
     implementation(project(":adaptors:foundation"))
 
-    implementation("org.b3.foundation:ui:0.1.0-SNAPSHOT")
+    implementation(libs.b3.foundation.ui)
 
     implementation(libs.ktor.client.cio)
 
